@@ -20,8 +20,32 @@
 #     [1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7, 10]
 #
 ###############################################################################
+def merge (target, list_1, list_2):
+    len_1 = len(list_1)
+    len_2 = len(list_2)
+    i,j,k = 0,0,0
+    # dokler enega od seznamov ne zmanjka
+    while i < len_1 and j < len_2:
+        if list_1[i] <= list_2[j]:
+            target[k] = list_1[i]
+            i+= 1
+            k+= 1
+        else:
+            target[k] = list_2[j]
+            j+= 1
+            k+= 1
 
+    #lahko da še nismo vseh členov postavili v nov seznam
+    if i < len_1:
+        target[k :] = list_1[i:]
+    elif j < len_2:
+        target[k :] = list_2[j:]
 
+    return target
+list_1 = [1, 3, 5, 7, 10]
+list_2 = [1, 2, 3, 4, 5, 6, 7]
+target = [-1 for _ in range(len(list_1) + len(list_2))]
+print(merge(target, list_1, list_2))
 ###############################################################################
 # Tabelo želimo urediti z zlivanjem (merge sort). Tabelo razdelimo na polovici,
 # ju rekurzivno uredimo in nato zlijemo z uporabo funkcije [zlij].

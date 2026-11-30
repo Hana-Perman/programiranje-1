@@ -18,7 +18,7 @@
        /   / \
       0   6   11
 [*----------------------------------------------------------------------------*)
-
+type 'a tree = Empty | Node of 'a tree * 'a * 'a tree
 
 (*----------------------------------------------------------------------------*]
  Funkcija [mirror] vrne prezrcaljeno drevo. Na primeru [test_tree] torej vrne
@@ -33,7 +33,10 @@
  Node (Node (Node (Empty, 11, Empty), 7, Node (Empty, 6, Empty)), 5,
  Node (Empty, 2, Node (Empty, 0, Empty)))
 [*----------------------------------------------------------------------------*)
-
+let rec mirror drevo =
+match drevo with
+|Empty -> Empty
+|Node (l, x, r) -> Node(mirror r, x, mirror l)
 
 (*----------------------------------------------------------------------------*]
  Funkcija [height] vrne višino oz. globino drevesa, funkcija [size] pa število
@@ -44,7 +47,15 @@
  # size test_tree;;
  - : int = 6
 [*----------------------------------------------------------------------------*)
+let rec height drevo =
+match drevo with 
+|Empty -> 0
+|Node(l,x,r) -> 1 + max(height l) (height r)
 
+let rec size drevo =
+match drevo with 
+|Empty -> 0
+|Node(l,x,r) -> 1 + size(l) + size (r)
 
 (*----------------------------------------------------------------------------*]
  Funkcija [map_tree f tree] preslika drevo v novo drevo, ki vsebuje podatke
@@ -55,7 +66,10 @@
  Node (Node (Node (Empty, false, Empty), false, Empty), true,
  Node (Node (Empty, true, Empty), true, Node (Empty, true, Empty)))
 [*----------------------------------------------------------------------------*)
-
+let rec map_tree f drevo =
+match drevo with
+|Empty -> Empty
+|Node(l,x,r) -> Node (map_tree f l, f x, map_tree f r)
 
 (*----------------------------------------------------------------------------*]
  Funkcija [list_of_tree] pretvori drevo v seznam. Vrstni red podatkov v seznamu
@@ -64,6 +78,10 @@
  # list_of_tree test_tree;;
  - : int list = [0; 2; 5; 6; 7; 11]
 [*----------------------------------------------------------------------------*)
+let rec list_of_tree drevo =
+match drevo with 
+|Empty -> []
+|Node(l,x,r) -> list_of_tree l @ [x] @ list_of_tree r
 
 
 (*----------------------------------------------------------------------------*]
@@ -76,6 +94,20 @@
  # test_tree |> mirror |> is_bst;;
  - : bool = false
 [*----------------------------------------------------------------------------*)
+let 'a t2 = Minimum | Elt of 'a | Maksimum
+
+let manjši e1 e2 = match (e1, e2) winput_char
+|(Minimum, _) -> true
+|(_ Maksimum) -> true
+|(Elt x1, Elt x2) -> x1 <= x2
+|_ -> false
+let rec is_bst drevo =
+match drevo with 
+|Empty -> (Maksimum,Minimum , True)
+|Node(l,x,r) -> 
+     let (l1,r1, i1) = is_bst l in
+     let (l2,r2, i2) = is_bst r in
+     (l1, r2, i1 && i2 && manjsi r1 x && manjsi x l2 )
 
 
 (*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=*]

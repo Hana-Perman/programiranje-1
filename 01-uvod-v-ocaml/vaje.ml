@@ -103,9 +103,9 @@ let primer_html_1 = ovij "h1" "Hello, world!"
  ustrezno število presledkov.
 [*----------------------------------------------------------------------------*)
 
-let zamakni število_presledkov niz = 
-  let presledki = String.make število_presledkov ' ' in
-  String.concat "\n" (List.map (fun vrstica -> presledki ^ vrstica) (String.split_on_char '\n' niz)))
+let zamakni stevilo_presledkov niz = 
+  let presledki = String.make stevilo_presledkov ' ' in
+  String.concat "\n" (List.map (fun vrstica -> presledki ^ vrstica) (String.split_on_char '\n' niz))
 
 let primer_html_2 = zamakni 4 "Hello,\nworld!"
 (* val primer_html_2 : string = "    Hello,\n    world!" *)
